@@ -160,12 +160,6 @@ https://open.kattis.com/problems/hradgreining
     sed $'/COV/cVeikur!\ncEkki veikur!'
 https://open.kattis.com/problems/hvertskalmaeta
     sed $'/i$\|F\|h/cAkureyri\ncReykjavik'
-https://open.kattis.com/problems/twostones
-    sed $'/[13579]$/cAlice\ncBob'
-https://open.kattis.com/problems/knightpacking
-    sed $'/[13579]$/cfirst\ncsecond'
-https://open.kattis.com/problems/miraclescreated
-    sed $'/[13579]$/cNO\ncYES'
 https://open.kattis.com/problems/somesum
     sed $'/[026]/cOdd\n/[48]/cEven\ncEither'
 https://open.kattis.com/problems/desiigner
@@ -184,8 +178,6 @@ https://open.kattis.com/problems/codespeak
     sed "1d;s/[aeiou]\+/ib&/g"
 https://open.kattis.com/problems/nameformatting
     sed -E "s/(.*), (.).*/\u\2. \u\1/"
-https://open.kattis.com/problems/mylla2
-    a=..O..;sed -Ez "s/.*O(O|$a|.$a.|..$a..)O.*/Jebb/;t;cNeibb"
 https://open.kattis.com/problems/antipalindrome
     a=alindrome;sed -E "s/.*(.).? ?\1.*/P$a/i;t;cAnti-p$a"
 https://open.kattis.com/problems/ullendullendoff2
@@ -246,8 +238,6 @@ https://open.kattis.com/problems/vaeltetskorsten
     sed -n s/nej//p|sort -rn|sed q
 https://open.kattis.com/problems/fouledfiles
     sed "1d;s/\(.\)./\1/g"|cut -c-40
-https://open.kattis.com/problems/coffeecupcombo
-    sed -E '1d;s/(10?0?)|0/\1/g'|wc -L
 https://open.kattis.com/problems/countthevowels
     grep -oi [aeiou]|wc -l
 https://open.kattis.com/problems/certainly
@@ -288,6 +278,8 @@ https://open.kattis.com/problems/avion
     (nl|grep FBI||echo HE GOT AWAY!)|cut -f1
 https://open.kattis.com/problems/100nuggetchallenge
     numfmt --to-=20
+https://open.kattis.com/problems/hugedeck
+    numfmt --to-=52
 https://open.kattis.com/problems/decimaldeletion
     printf %.f `dd`
 https://open.kattis.com/problems/pinnifraendi
@@ -342,8 +334,6 @@ https://open.kattis.com/problems/ovissa
     wc -L
 https://open.kattis.com/problems/inputscandal
     wc -l;tac|tac
-https://open.kattis.com/problems/compoundwords
-    xargs -n1>_;join -j2 _ _|sed "s/\b\(.*\) \1\b//"|sort -u
 https://open.kattis.com/problems/heysata
     grep -Pzq '(.)\n.*\1'||a=\ ekki;echo Unnar fann hana$a!
 https://open.kattis.com/problems/keywords
@@ -360,6 +350,10 @@ https://open.kattis.com/problems/ball
     read;fmt -1|sort -n|uniq -d
 https://open.kattis.com/problems/hitastig
     read;fmt -1|sort -rn|sed "1p;N;D"
+https://open.kattis.com/problems/penultimateicecream
+    read;fmt -1|sort -rn|sed 2!d
+https://open.kattis.com/problems/soylent
+    read;numfmt --to-=400
 https://open.kattis.com/problems/ncis
     read;sort -f
 https://open.kattis.com/problems/aldur
@@ -412,8 +406,6 @@ https://open.kattis.com/problems/arithmeticadaptation
     read a;echo $[b=a^97] $[a-b]
 https://open.kattis.com/problems/shortestcompositesum
     read a;echo 2 $[a-=b=a%2?9:4] $b
-https://open.kattis.com/problems/thendaysofchristmas
-    read a;echo $[b=a*++a/2] $[b*++a/3]
 https://open.kattis.com/problems/memoriesofpassportcontrol
     read a b;echo $[b/a+b%a]
 https://open.kattis.com/problems/astackofgold
@@ -438,8 +430,6 @@ https://open.kattis.com/problems/herbmixing
     read a b;echo $[(a+=a>b?b+b:a+a)/3*5+a*5/3]
 https://open.kattis.com/problems/kingofcans
     read a b;echo $[b<16*a?(a+b/2*3)/50:a/2]
-https://open.kattis.com/problems/roomba1
-    read a b;echo $[c=a*b,a+b>c?2*c-2:c+c%2]
 https://open.kattis.com/problems/maximumchoice
     read a b;c=(a/=b+1)?1+c:1;echo $[c]
 https://open.kattis.com/problems/countingclauses
@@ -464,12 +454,8 @@ https://open.kattis.com/problems/rgb
     read a b c d;echo $[b+c?a+d:d>1?a+d-2:a]
 
 # bash expr + dd
-https://open.kattis.com/problems/tolvunarfraedingartelja
-    echo $[`dd`-1]
 https://open.kattis.com/problems/cube
     echo $[`dd`**3]
-https://open.kattis.com/problems/hugedeck
-    echo $[(`dd`+51)/52]
 https://open.kattis.com/problems/dreamcatcher
     echo $[(-2^`dd`)/-2|1]
 https://open.kattis.com/problems/hardrocksandatomicclocks
@@ -480,10 +466,6 @@ https://open.kattis.com/problems/cookiemonsterconcussion
     echo $[~-`dd`%9+1]
 https://open.kattis.com/problems/crne
     echo $[~-~`dd`**2/4]
-https://open.kattis.com/problems/dannebrog
-    echo $[`dd`**2*45/49]
-https://open.kattis.com/problems/planina
-    echo $[~(2**`dd`)**2]
 https://open.kattis.com/problems/99problems
     echo $[(`dd`-49)/100*10+9]9
 https://open.kattis.com/problems/dagatal
@@ -498,8 +480,6 @@ https://open.kattis.com/problems/politicaldistance
     set - `dd`;echo $[($1-$3)**2+($2-_)**2]
 
 # bash expr + tr
-https://open.kattis.com/problems/whichisgreater
-    echo $[`tr \  \>`]
 https://open.kattis.com/problems/cattoys
     echo $[~-`tr \  /`+1]
 https://open.kattis.com/problems/aterriblefortress
@@ -700,16 +680,26 @@ https://open.kattis.com/problems/howmanysecondsineternity
     awk '{$0*=144e3}1'
 https://open.kattis.com/problems/fibonacho
     awk '{$3-=$2;$2-=$1;$1-=$3}1'
+https://open.kattis.com/problems/sanic
+    awk '$0--'
+https://open.kattis.com/problems/tolvunarfraedingartelja
+    awk '$0--'
+https://open.kattis.com/problems/dannebrog
+    awk '$0=$0^2*45/49'
+https://open.kattis.com/problems/planina
+    awk '$0=(2^$0+1)^2'
 https://open.kattis.com/problems/r2
     awk '$0=$2*2-$1x'
 https://open.kattis.com/problems/alloys
     awk '$0=$1<1?$1^2/4x:.25'
 https://open.kattis.com/problems/carddivisibility
     awk '$0=($1+$2)%9*5*($2-$1+1)%9x'
+https://open.kattis.com/problems/thendaysofchristmas
+    awk '$0=(x=$1*++$1/2)" "x*++$1/3'
+https://open.kattis.com/problems/roomba1
+    awk '$0=(x=$1*$2)+($1+$2>x?x-2:x%2)""'
 https://open.kattis.com/problems/triplejump
     awk '$2{print$1/=3,$2-$1*2,$NF/3}'
-https://open.kattis.com/problems/bottleflip
-    awk '{printf"%f",$1/(1+($4/$3)^.5)}'
 https://open.kattis.com/problems/fastestestfunction
     awk '{printf"%f",(100/$2-1)/(100/$1-1)}'
 https://open.kattis.com/problems/fencebowling
@@ -740,8 +730,6 @@ https://open.kattis.com/problems/facultyforest
     awk 'NR<2&&$0-=$2'
 https://open.kattis.com/problems/cuttingcorners2
     awk '$0=$1+$2-($1^2+$2^2)^.5' OFMT=%f
-https://open.kattis.com/problems/fleytitala
-    awk '$0=$1*(2-2^-$2)""' RS=
 https://open.kattis.com/problems/grafaholur
     awk '$0*=$2*$5/$3/$4' RS=
 https://open.kattis.com/problems/skak
@@ -750,8 +738,6 @@ https://open.kattis.com/problems/bijele
     awk '$0=(NR<6?1+(NR>2):8)-$0""' RS=' '
 https://open.kattis.com/problems/sortofsort
     awk '$2||$NF>=x{print x=$NF}' RS=' '
-https://open.kattis.com/problems/sok
-    awk '{while(++x<4)(y=$(x+3)/$x)>z&&z=y;print$1-$4/z,$2-$5/z,$3-$6/z}' RS=
 https://open.kattis.com/problems/kmh
     read;awk '$1>x{x=$1}/\//{$0=x+10-x%10}1'
 https://open.kattis.com/problems/scalingrecipe
@@ -804,22 +790,22 @@ https://open.kattis.com/problems/stopwatch
     awk 'NR>1{x=$1-x}END{print NR%2?x:"still running"}'
 https://open.kattis.com/problems/outlets
     awk 'NR>1{x+=$1-!!$1}END{print++x}'
+https://open.kattis.com/problems/tram
+    awk 'NR>1{x+=$2-$1}END{print x/--NR}'
 https://open.kattis.com/problems/slatomography
     awk 'NR>1{$1>x&&y+=$1-x+1;x=$1}END{print++y}'
 https://open.kattis.com/problems/winstreak
     awk 'NR>1{$1>$2?x<++y&&x=y:y=0}END{print+x}'
 https://open.kattis.com/problems/sequencereduction
     awk 'NR>2{x+=$1>y?$1:y}{y=$1}END{print+x}'
-https://open.kattis.com/problems/jumbledscoreboards
-    awk 'NF>1{x+=y>(y=$1)||z>(z=$2)}END{print x?"no":"yes"}'
 https://open.kattis.com/problems/busassignment
     read;awk '(x+=$2-$1)>y{y=x}END{print y}'
 
 # awk, decision
 https://open.kattis.com/problems/laptopsticker
     awk '$0=($1>$3+1&&$2>$4+1)""'
-https://open.kattis.com/problems/peachpowderpolygon
-    awk '$0=$1%4?"Yes":"No"'
+https://open.kattis.com/problems/whichisgreater
+    awk '{$0=$1>$2}1'
 https://open.kattis.com/problems/marswindow
     awk '$0=$1%13%2?"yes":"no"'
 https://open.kattis.com/problems/bestcompression
@@ -850,6 +836,12 @@ https://open.kattis.com/problems/bordspil
     awk '$0=$1*2+3<3*$2?"Unnar":"Arnar"'
 https://open.kattis.com/problems/breakingbranches
     awk '$0=$1%2?"Bob":"Alice 1"'
+https://open.kattis.com/problems/twostones
+    awk '$0=$1%2 ?"Alice":"Bob"'
+https://open.kattis.com/problems/knightpacking
+    awk '$0=$1%2 ?"first":"second"'
+https://open.kattis.com/problems/miraclescreated
+    awk '$0=$1%2 ?"NO":"YES"'
 https://open.kattis.com/problems/judgingmoose
     awk '$0=$1+$2?($1-$2?"Odd ":"Even ")2*($1>$2?$1:$2):"Not a moose"'
 https://open.kattis.com/problems/leapyear
@@ -868,8 +860,6 @@ https://open.kattis.com/problems/vedurheidar
     awk 'NR<2{x=$1}NR>2&&$2=$2<x?"lokud":"opin"'
 https://open.kattis.com/problems/internationaldates
     awk -F/ '$0=$1>12?"EU":$2>12?"US":"either"'
-https://open.kattis.com/problems/kingarthur
-    awk '$0=$1/$2/$3>.31831?"YES":"NO"' RS=
 https://open.kattis.com/problems/drivingdilemma
     awk '$0=$2<1.5*$1*$3?"MADE IT":"FAILED TEST"' RS=
 https://open.kattis.com/problems/takkar
@@ -929,11 +919,11 @@ https://open.kattis.com/problems/oddities
 https://open.kattis.com/problems/snappereasy
     read;awk '$0="Case #"NR": O"(++$2%2^$1?"FF":"N")'
 
-# awk + tr, numeric
+# awk + tr (outside), numeric
 https://open.kattis.com/problems/rectanglearea
     awk '$0=($3-$1)*($4-$2)'|tr -d -
 
-# awk + tr, decision
+# awk + tr (outside), decision
 https://open.kattis.com/problems/cheaterdetection
     read;tr -d .|awk '$0=$1%3<2?"VALID":"IMPOSSIBLE"'
 
@@ -968,6 +958,8 @@ https://open.kattis.com/problems/languagecount
     sed 's/([^( ]*)$//'|awk '$3{print$3,++x[$3]}'|tac|sort -uk1,1
 https://open.kattis.com/problems/atmmaintenance
     fmt -1|awk 'NR>2||0>x=++$1{printf$1<x&&x-=$1}'
+https://open.kattis.com/problems/batterup
+    fmt -1|awk 'NR>1&&$0+1{x+=$0;y++}END{print x/y}'
 https://open.kattis.com/problems/plantingtrees
     read;fmt -1|sort -rn|awk 'NR+$1>x{x=NR+$1}END{print++x}'
 https://open.kattis.com/problems/hindex
@@ -984,6 +976,10 @@ https://open.kattis.com/problems/planetaris
 # awk + string utils, text
 https://open.kattis.com/problems/aevintyrarod
     awk 'x++&&$0=int(1e7*atan2($3,-$2))$1'|sort|cut -c9-
+https://open.kattis.com/problems/cups
+    awk '{print$1+2*$2,$0}'|sort -n|tr -d 0-9
+https://open.kattis.com/problems/compoundwords
+    fmt -1>_;join -j2 _ _|awk '$1!=$2'|tr -d \ |sort -u
 
 # perl, numeric
 https://open.kattis.com/problems/gufustrokur
@@ -1002,6 +998,16 @@ https://open.kattis.com/problems/jacobinumbers
     perl -pe'$_.=" 1"x$_'
 https://open.kattis.com/problems/sifferprodukt
     perl -pe'$_=eval join"*",/[1-9]/g while$_>9'
+https://open.kattis.com/problems/bottleflip
+    perl -ape'$_/=1+sqrt$F[3]/$F[2]'
+https://open.kattis.com/problems/fleytitala
+    perl -pe'$_*=2-2**-<>'
+https://open.kattis.com/problems/metronome
+    perl -E'say<>/4'
+https://open.kattis.com/problems/ameriskur
+    perl -pe\$_*=.09144
+https://open.kattis.com/problems/cascadecentrality
+    perl -E'say 3-2/<>'
 https://open.kattis.com/problems/ghostleg
     perl -E'@x=1..<>;@x[$_-1,$_]=@x[$_,$_-1]for<>;say for@x'
 https://open.kattis.com/problems/starwars2
@@ -1016,8 +1022,6 @@ https://open.kattis.com/problems/methodicmultiplication
     perl -pe'$x=y/S//;$_=<>;s/[S()]+/$&x$x/ge'
 https://open.kattis.com/problems/greedilyincreasing
     read;perl -ape'$_=(@F=grep{$x=$_ if$_>$x}@F)."\n@F"'
-https://open.kattis.com/problems/modifiedgraycode
-    read;perl -lpe'$_=sprintf"%09b",$_;$_.=y/1//%2'
 
 # perl, aggregate
 https://open.kattis.com/problems/justabit
@@ -1032,12 +1036,18 @@ https://open.kattis.com/problems/peragrams
     perl -nE's/(.)(.*)\1/$2/?redo:/.?$/;say@-'
 https://open.kattis.com/problems/skolvagen
     perl -pe'$_=y/B//d+s/^N|SN|NS|N$//g'
+https://open.kattis.com/problems/countdoubles
+    perl -0apE'$_=grep{1<grep~$_%2,@F[$_..$_+$F[1]-1]}2..@F-$F[1]'
+https://open.kattis.com/problems/coffeecupcombo
+    perl -pe'$_=()=<>=~/(?<=1.?.?)/g'
 https://open.kattis.com/problems/matchstickmen
     perl -aE'$x+=sqrt($F[1]**2-$_**2/4)for glob<>;say$x'
 https://open.kattis.com/problems/exam
     perl -pe'$x=$_;$_=<>^<>;chop;$_=y///c-abs($x-y/\0//)'
 https://open.kattis.com/problems/pokerhand
     perl -ape'$_=(sort map++$x[ord],@F)[4]'
+https://open.kattis.com/problems/gangur
+    perl -pe'y/-//d;s/</$-+=$x--+pos/ge;$_=$-'
 https://open.kattis.com/problems/dingdongditch
     perl -aE'$.==2?@x=map$y+=$_,sort{$a-$b}0,@F:say"@x[@F]"'
 https://open.kattis.com/problems/acquirehardware
@@ -1046,6 +1056,10 @@ https://open.kattis.com/problems/kikiboba
     perl -pe'$_=y/bk//?(boki,boba,kiki)[y/b//<=>y/k//]:none'
 https://open.kattis.com/problems/gitrevert
     perl -lpe'$_=un x!(s/ "[^"]//g%2).revert'
+https://open.kattis.com/problems/jumbledscoreboards
+    perl -0aE'say+(grep$F[$_]<$F[$_-2],3..$#F)?n.o:yes'
+https://open.kattis.com/problems/mylla2
+    perl -0pe'$_=y/_//%2?Jebb:Neibb'
 https://open.kattis.com/problems/cuchitunnels
     perl -nE'$x=$x>1?3:$x-$_+2for glob<>;say$x^2?NO:YES'
 https://open.kattis.com/problems/chopsticks
@@ -1078,6 +1092,10 @@ https://open.kattis.com/problems/virus3
     perl -lpe's/./[$&].*/g;$_=<>=~/$_/?Ja:Nej'
 https://open.kattis.com/problems/vajningsplikt
     perl -pe'y/A-Z//cd;$_=NEWNSWESNESWNE=~$_?Yes:No'
+https://open.kattis.com/problems/peachpowderpolygon
+    perl -E'say<>%4?Yes:No'
+https://open.kattis.com/problems/kingarthur
+    perl -E'say<>/<>/<>>.31831?YES:NO'
 https://open.kattis.com/problems/clockpictures
     perl -aE'$x=$/x36e4;++vec$x,$_,8for@F;$.<3?$y=$x:say"im"x(0>index$y.$y,$x),possible'
 https://open.kattis.com/problems/intuitiveelements
@@ -1108,6 +1126,10 @@ https://open.kattis.com/problems/battlesimulation
     perl -pe's/(?!(.).?\1|.(.)\2).../C/g;y/RBL/SKH/'
 https://open.kattis.com/problems/piglatin
     perl -pe's/([^aeiouy ]*)(\w+)/$2.($1||"y").ay/ge'
+https://open.kattis.com/problems/alphabetsoup
+    perl -pe'$_="@{[A..Z]}"=~s/[$_ ]//gr||"Alphabet Soup!"'
+https://open.kattis.com/problems/parsinghex
+    perl -nE'say"$_ ",hex for/0x[\da-f]*/ig'
 https://open.kattis.com/problems/faraduvidstafrofid
     perl -pe@x=/[aeiou]/gi,s//pop@x/ge
 https://open.kattis.com/problems/pokechat
@@ -1118,6 +1140,8 @@ https://open.kattis.com/problems/engineeringenglish
     perl -pe's/\w+/$x{lc$&}++?".":$&/ge'
 https://open.kattis.com/problems/backspace
     perl -pe'/</?chop$x:($x.=$_)for/./g;$_=$x'
+https://open.kattis.com/problems/minesweeper
+    perl -aE'($x,$y)=@F;!@z?@z=("."x$y)x$x:vec($z[$x-1],$y-1,8)=42;END{say"@z"}'
 https://open.kattis.com/problems/regarde
     read;perl -nE'say sh.h x$_'
 https://open.kattis.com/problems/appy
@@ -1131,6 +1155,14 @@ https://open.kattis.com/problems/vittubetur
 https://open.kattis.com/problems/baddirections
     perl -pe's/./($_+$&)%10/ge;s/..?//'
 
+# perl + tr, aggregate
+https://open.kattis.com/problems/divvyingup
+    perl -E"say+(`tr ' \n' +,`)%3?n.o:yes"
+
+# perl + tr (outside), aggregate
+https://open.kattis.com/problems/umferd
+    tr -dc .#|perl -pe'$_=y/././ /length'
+
 # perl + string utils, numeric
 https://open.kattis.com/problems/heathercode
     printf %07d `dd`|perl -pe's/./($&-$`)%10/ge'
@@ -1141,7 +1173,7 @@ https://open.kattis.com/problems/pizzubestun
 https://open.kattis.com/problems/tolvukaup
     read a b;fmt -1|sort -rn|perl -nE"\$x+=\$_/($.<$b||$[a-b+1])}{say\$x/$b"
 
-# python + tr
+# python + tr (outside)
 https://open.kattis.com/problems/different
     tr \  -|python3 -i|tr -d -
 https://open.kattis.com/problems/freeforminput
@@ -1212,6 +1244,8 @@ https://open.kattis.com/problems/abc
     ruby -ane'gets.bytes{puts$F.sort_by(&:hex)[_1-65]}'
 https://open.kattis.com/problems/bidrod
     read;ruby -ane'puts$F|[]'
+https://open.kattis.com/problems/modifiedgraycode
+    read;ruby -lpe'$_="%09b"%$_;$_<<48+$_.sum%2'
 
 # ruby n/p, aggregate
 https://open.kattis.com/problems/password
@@ -1228,8 +1262,6 @@ https://open.kattis.com/problems/licensetolaunch
     ruby -ane'END{p$F.index$F.min_by &:hex}'
 https://open.kattis.com/problems/simplicity
     ruby -nlep\$_.bytes.tally.values.sort[..-3].sum
-https://open.kattis.com/problems/gangur
-    ruby -ne'p$_.bytes.sum{_1%7%3*~-$.+=_1/62}'
 https://open.kattis.com/problems/nop
     ruby -lne'$_.bytes{$.+=_1<96?4-$.%4:1};p$.-$_.size-3'
 https://open.kattis.com/problems/justajoystick
@@ -1272,14 +1304,10 @@ https://open.kattis.com/problems/snakeystring
     ruby -ne'$<.map(&:bytes).transpose.map{putc _1.max}'
 https://open.kattis.com/problems/alphabeticalaristocrats
     ruby -ne'puts$<.sort_by{_1[/[A-Z].*/]}'
-https://open.kattis.com/problems/alphabetsoup
-    ruby -pe'x=([*?A..?Z]-$_.chars)*"";$_=x>""?x:"Alphabet Soup!"'
 https://open.kattis.com/problems/maeting
     ruby -ne'x,y=$<.map &:split;puts x&y'
 https://open.kattis.com/problems/midjan
     ruby -ne'x,y=$<.map &:split;puts x-y,y-x'
-https://open.kattis.com/problems/minesweeper
-    ruby -ane'x,y,z=$F.map &:to_i;z ?a=(1..x).map{?.*y}:a[x-1][y-1]=?*;END{puts a}'
 https://open.kattis.com/problems/skener
     read a b c d;ruby -pe"\$_=gsub(/./){_1*$d}*$c"
 
@@ -1400,6 +1428,8 @@ https://open.kattis.com/problems/bizzfuzz
     set `dd`;ruby -e"x=$3.lcm $4;p $2/x-~-$1/x"
 https://open.kattis.com/problems/generalizedfizzbuzz
     set `dd`;ruby -e"x=$1./$2.lcm $3;p $1/$2-x,$1/$3-x,x"
+https://open.kattis.com/problems/sok
+    set `dd`;ruby -ep\ $1-$4/x=[$4/$1.0,$5/$2.0,$6/$3.0].max,$2-$5/x,$3-$6/x
 
 # ruby + dd, decision
 https://open.kattis.com/problems/subtractionplusplus
@@ -1456,16 +1486,12 @@ https://open.kattis.com/problems/qaly
     ruby -e"p 0*`tr " \n" *+`0"
 https://open.kattis.com/problems/multiplications
     ruby -e"p 1**`tr "\n" \*`1%(10**9+7)"
-https://open.kattis.com/problems/penultimateicecream
-    ruby -e"p [-`tr " \n" ,`].sort[-2]"
 https://open.kattis.com/problems/heimavinna
     ruby -e"p [`tr \; ,`].sum{_1<0?1-_1:1}"
 https://open.kattis.com/problems/monopol
     ruby -e"p [-`tr " \n" ,`].sum{7-(_1-7).abs}/36.0"
 https://open.kattis.com/problems/colourwars
     ruby -e"p [-`tr " \n" ,`].tally.sum{_2/~_1*~_1}"
-https://open.kattis.com/problems/batterup
-    ruby -e"x=[0e`tr " \n" ,`]-[-1];p x.sum/~-x.size"
 https://open.kattis.com/problems/airfaregrants
     ruby -e"x=-`tr "\n" ,`0;p [0,x.sort[2]-x.max/2].max"
 https://open.kattis.com/problems/movingday
@@ -1476,16 +1502,12 @@ https://open.kattis.com/problems/linesperhour
     ruby -e"x,y,*z=`tr " \n" ,`0;y*=5;p x-z.sort.count{0>y-=_1}"
 https://open.kattis.com/problems/iworkallday
     ruby -e"x,*y,z=[`tr ' \n' ,`];p y.min_by{z%_1}"
-https://open.kattis.com/problems/divvyingup
-    ruby -e"puts((`tr \  +`)%3>0?:no:'yes')"
 https://open.kattis.com/problems/pobudget
     ruby -e"$><<%w(Lagom Usch,\ vinst Nekad)[0*`tr "\nA-z" +`0<=>0]"
 https://open.kattis.com/problems/grassseed
     read a;ruby -e"p $a.*0*`tr " \n" *+`0"
 https://open.kattis.com/problems/milkmystery
     read a b;ruby -e"p [`tr \  ,`].each_cons($b).map(&:sum).max"
-https://open.kattis.com/problems/countdoubles
-    read a b;ruby -e"p [`tr \  ,`].each_cons($b).count{|x|x.sum{~_1%2}>1}"
 
 # ruby + tr (outside), aggregate
 https://open.kattis.com/problems/tallenough
@@ -1497,10 +1519,6 @@ https://open.kattis.com/problems/catinabox
 https://open.kattis.com/problems/dicegame
     ruby -e"x,y=`tr " \n" +,`0;$><<%w(Tie Gunnar Emma)[x<=>y]"
 
-# ruby + tr (outside), text
-https://open.kattis.com/problems/cups
-    ruby -e"puts$<.sort_by{_1.to_i/2+_1[/ .*/].to_i}"|tr -d 0-9
-
 # ruby + tr, large input
 https://open.kattis.com/problems/pvbg
     ruby<<<"p [9e`tr " \n" ,`].min+1"
@@ -1510,8 +1528,6 @@ https://open.kattis.com/problems/prjonamynstur
     read;ruby<<<"p'`tr ".A^v\n/[-]" YhJ[E^`'.bytes.sum{_1-69}"
 https://open.kattis.com/problems/pripreme
     read;ruby<<<"x=`tr \  ,`;p [x.max*2,x.sum].max"
-https://open.kattis.com/problems/tram
-    read a;ruby<<<"p -(`tr " \n" -+`0.0)/$a"
 https://open.kattis.com/problems/buildinghighways
     read a;ruby<<<"x=*`tr \  ,`;p x.min*($a-2)+x.sum"
 https://open.kattis.com/problems/waterworld
@@ -1528,12 +1544,6 @@ https://open.kattis.com/problems/solidus
     ruby -e"x=`sed 2cy=`;puts x%y==0?x/y:x.to_r/y"
 
 # ruby + sed (outside), numeric
-https://open.kattis.com/problems/sanic
-    sed ip~0+|ruby
-https://open.kattis.com/problems/metronome
-    sed ip\ 0.25*|ruby
-https://open.kattis.com/problems/ameriskur
-    sed ip\ 0.09144*|ruby
 https://open.kattis.com/problems/approvalarea
     sed ip\ Math::PI*|ruby
 https://open.kattis.com/problems/hydropotential
@@ -1544,8 +1554,6 @@ https://open.kattis.com/problems/euclidsalgorithm
     sed "s/.* /p &.gcd /"|ruby
 https://open.kattis.com/problems/slatkisi
     sed "s/.* /p &.round -/"|ruby
-https://open.kattis.com/problems/cascadecentrality
-    sed "1!d;ip 3-2.0/"|ruby
 https://open.kattis.com/problems/rollingthedice
     sed "s/d/*-~/;ip 0.5*"|ruby
 https://open.kattis.com/problems/numbertree
@@ -1592,8 +1600,6 @@ https://open.kattis.com/problems/smallestmultiple
     sed "s/\</.lcm /g;ip 1"|ruby
 https://open.kattis.com/problems/bus
     sed 1!ip~-2**|ruby
-https://open.kattis.com/problems/soylent
-    sed "1!s/.*/p~-&\/400+1/"|ruby
 https://open.kattis.com/problems/electricaloutlets
     sed "y/ /+/;1!ip 1-"|ruby
 https://open.kattis.com/problems/owlandfox
@@ -1649,10 +1655,6 @@ https://open.kattis.com/problems/sequentialmanufacturing
 https://open.kattis.com/problems/bufferedbuffet
     ruby<<<"x=`tac|tr \  ,`;p x.sum+x.max-x.min"
 
-# ruby n/p + tr (outside), aggregate
-https://open.kattis.com/problems/umferd
-    tr -dc .#|ruby -ne'p$_.count(?.)*1.0/~/$/'
-
 # ruby n/p + tr (outside), decision
 https://open.kattis.com/problems/gandalfsspell
     ruby -lne'p !![$_.bytes,gets.split].uniq!{|x|x.map{x.index _1}}'|tr tf TF
@@ -1660,10 +1662,6 @@ https://open.kattis.com/problems/gandalfsspell
 # ruby n/p + tr (outside), multi cases
 https://open.kattis.com/problems/ignore
     ruby -ne'puts$_.to_i.digits(7)*""'|tr 345 598
-
-# ruby n/p + grep (outside), text
-https://open.kattis.com/problems/parsinghex
-    grep -oi 0x[0-9a-f]*|ruby -ne'puts$_,$_.hex'
 
 # interactive
 https://open.kattis.com/problems/ninetynine
