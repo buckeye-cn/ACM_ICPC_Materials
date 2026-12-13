@@ -714,6 +714,8 @@ https://open.kattis.com/problems/pyramidbygge
     awk '{while(4*x^3-x<=3*$1)x++}$0=x-1'
 https://open.kattis.com/problems/treirad
     awk '{while(++x^3-x<$1);$0=x-2}1'
+https://open.kattis.com/problems/lamps
+    awk '{while(12-98e-6*$2*x>y+=y*1e3<x)x+=$1}$0=x/$1'
 https://open.kattis.com/problems/powerups
     awk '{for(x=1;--$1;)x*=++$2/$1}$0=x'
 https://open.kattis.com/problems/numberreduction
@@ -1194,8 +1196,6 @@ https://open.kattis.com/problems/hahysi
     read a b;ruby -e"p $a*~-$a*$b*~-$b/4%(10**9+7)"
 https://open.kattis.com/problems/ordinaryordinals
     read a b;ruby -e"p~-($a>0?5*2.pow($a-1,$b):3)%$b"
-https://open.kattis.com/problems/lamps
-    read a b;ruby -e"p (1..).find{$a*~-_1/1000+98e-6*$a*$b*_1>11}"
 https://open.kattis.com/problems/diagonalcut
     read a b;ruby -e"p $a.gcd($b)&-$[a&-a&b&-b]"
 https://open.kattis.com/problems/braceletmaking
@@ -1668,10 +1668,14 @@ https://open.kattis.com/problems/ninetynine
     echo 2;ruby -ne'x=eval$_;p x%3%2-~x'
 https://open.kattis.com/problems/equationextrapolation
     echo \? 10;echo ! `sed q|fold -1|tac`
+https://open.kattis.com/problems/almostalways
+    awk 'x=y[$0]{print x,NR;exit}{y[$0]=NR}' RS=' '
 https://open.kattis.com/problems/coins
     perl -lpe'$_=($|++-1^-$_)&3||exit'
 https://open.kattis.com/problems/guess2
     perl -E'$|=1;$x+=($1?5:-5)/2**$.while say("? ",10000.01*10**$x-.1),<>=~/o (l?)/'
+https://open.kattis.com/problems/floatbs1
+    perl -E'$|=$x=-($y=2047<<52);do{printf"%.17g\n",unpack d,pack Q,abs($z=$x+($y-$x>>1))|($z<0)<<63;$_=<>;/</?$x=$z:$y=$z}until/=/'
 https://open.kattis.com/problems/guess
     ruby -e'x,y=0,-999;(0..).find{p x-y/=2;gets>?i||x-=y;$_<?d}'
 https://open.kattis.com/problems/julmust
