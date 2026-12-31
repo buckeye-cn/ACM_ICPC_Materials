@@ -656,6 +656,8 @@ https://open.kattis.com/problems/memorygame
     read a b;echo $[b-=`fmt -1|sort -u|wc -w`,b>a-2?a:b]
 https://open.kattis.com/problems/kornislav
     set `fmt -1|sort -n`;echo $[$1*$3]
+https://open.kattis.com/problems/cetiri
+    set - `fmt -1|sort -n`;echo $[$3-$2+($1+$3-2*$2?$1:$3)]
 https://open.kattis.com/problems/isolationintrusion
     read a;set `sort -n`;echo ${a[a+=$1,a>=$2]-impossible}
 
