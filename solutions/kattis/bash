@@ -442,6 +442,8 @@ https://open.kattis.com/problems/neumann
     for((a=`dd`;a--;)){ b+=$c{$b};c=,;};echo {$b}
 https://open.kattis.com/problems/ordinals
     for((a=`dd`;a--;)){ b+=$c{$b};c=,;};echo {$b}
+https://open.kattis.com/problems/armcoordination
+    read a b;read c;for d in $c -$c;do echo $[a+d] $[b+d];echo $[a-d] $[b+d];done
 
 # bash expr
 https://open.kattis.com/problems/buildingpyramids
@@ -494,8 +496,6 @@ https://open.kattis.com/problems/gamenightgroups
     read a b;echo $[(b-2)/(b-a)*a-1]
 https://open.kattis.com/problems/maximumchoice
     read a b;c=(a/=b+1)?1+c:1;echo $[c]
-https://open.kattis.com/problems/countingclauses
-    read a b;c=unsatisfactory;echo ${c:2*(a>7)}
 https://open.kattis.com/problems/trollhunt
     read a b c;echo $[(a-2)/(b/c)+1]
 https://open.kattis.com/problems/skocimis
@@ -512,8 +512,6 @@ https://open.kattis.com/problems/hornrett
     read a b c;echo $[a*a+b*b-c*c?-1:a*b/2]
 https://open.kattis.com/problems/minitetris3023
     read a b c;echo $[2*a+2*b*(c>1)+c/2*3]
-https://open.kattis.com/problems/armcoordination
-    read a b;read c;for d in $c -$c;do echo $[a+d] $[b+d];echo $[a-d] $[b+d];done
 https://open.kattis.com/problems/makingameowth
     read a b c d;echo $[b*c+b/--a*d]
 https://open.kattis.com/problems/rgb
@@ -559,7 +557,7 @@ https://open.kattis.com/problems/aterriblefortress
 https://open.kattis.com/problems/knotknowledge
     echo $[0*`tr " \n" ^`0]
 https://open.kattis.com/problems/eatingout
-    a=impossible;echo ${a:2*`tr \  -`<0?0:2}
+    echo ${_[2*`tr \  -`>=0]+im}possible
 https://open.kattis.com/problems/nsum
     read;echo $[`tr \  +`]
 https://open.kattis.com/problems/kakor
@@ -587,7 +585,7 @@ https://open.kattis.com/problems/partialtransmission
 https://open.kattis.com/problems/gcvwr
     read a b c;echo $[(a-b)*9/10-`tr \  -`]
 https://open.kattis.com/problems/stafsetning
-    read a b c;(echo $[(`tr \  +`-1)/(c/b)+1])||echo :\(
+    read a b c;((d=(`tr \  +`-1)/(c/b)+1));echo ${d-:(}
 
 # bash expr + sed
 https://open.kattis.com/problems/classphoto
@@ -1054,6 +1052,8 @@ https://open.kattis.com/problems/aiart
     awk '$0=(x=$1<$2?$2/$1:$1/$2)<1.57079?"circle":x>2?"blank":"square"'
 https://open.kattis.com/problems/otherside
     awk '{x=$1+$3}$0=$4<($2>x?x:$2)+($2>2*x||x>2*$2)?"NO":"YES"'
+https://open.kattis.com/problems/nastyhacks
+    awk '$2x&&$0=(x=$2-$1-$3)<0?"do not "y:x?y:"does not matter"' y=advertise
 https://open.kattis.com/problems/revisionskontroll
     awk 'NR>1{while(x++<NF)print!y[$x]++}'
 https://open.kattis.com/problems/ataleoftwoqueues
@@ -1074,10 +1074,10 @@ https://open.kattis.com/problems/eieio
     awk '$0=(x=$2/2-$1)%1||x*x>$1*x?"Rong talning":x""' RS=
 https://open.kattis.com/problems/coordinatevalidation
     read;awk '$0=($1^2>32400||$2^2>8100?"IN":x)"VALID"'
+https://open.kattis.com/problems/endurvinnsla
+    read;awk '$0=(NF-$2-2)/$2<=$1?"Jebb":"Neibb"' RS=
 https://open.kattis.com/problems/arrayannihilation
     read;awk '{x+=y+$1<z;y=z;z=$1}END{x+=z>y;print(x?"im":a)"possible"}' RS=' '
-https://open.kattis.com/problems/endurvinnsla
-    read;read a;awk '{x+=/ /}END{print 100*x<="'${a/./}'"*--NR?"Jebb":"Neibb"}'
 
 # awk, text
 https://open.kattis.com/problems/samfelagsmidlasvar
@@ -1422,6 +1422,8 @@ https://open.kattis.com/problems/missedalarm
     perl -E'say<>lt<>?YES:NO'
 https://open.kattis.com/problems/flatbokuskortur
     perl -E'say<>><>*sqrt<>?Nei:Je,bb'
+https://open.kattis.com/problems/countingclauses
+    perl -E'say<><8&&un,satisfactory'
 https://open.kattis.com/problems/tvakraft
     perl -nE'say$_&$_-1?No:Yes'
 https://open.kattis.com/problems/grading
@@ -1533,7 +1535,7 @@ https://open.kattis.com/problems/fallingsnow2
 https://open.kattis.com/problems/powerstrings
     perl -lpe'/\./&&last;$_=y///c/index$_.$_,$_,1'
 https://open.kattis.com/problems/vittubetur
-    perl -nE'INIT{for$x(2..1e6){$y[$x*$_]=1+$y[$_]for 1..1e6/$x*!$y[$x]}$z=$_+=$z for@y}say$y[$_]'
+    perl -E'for$x(2..1e6){$y[$x*$_]=1+$y[$_]for 1..1e6/$x*!$y[$x]}$z=$_+=$z for@y;say"@y[<>]"'
 https://open.kattis.com/problems/baddirections
     perl -pe's/./($_+$&)%10/ge;s/..?//'
 https://open.kattis.com/problems/reverserot
@@ -1675,7 +1677,7 @@ https://open.kattis.com/problems/almennirborgarar
 https://open.kattis.com/problems/glassesfoggymomsspaghetti
     ruby -ane'x,y,z,a=$F.map &:to_f;b=y*y+z*z;p x*a*y*b/(b*b-z*z*a*a/4)'
 https://open.kattis.com/problems/ones
-    ruby -ne'x=9*$_.to_i;y={};z=a=1;b=9.times{y[a]=_1;a=a*10%x};b+=9until c=y[z=z*a%x];p b-c'
+    ruby -ne'x=9*$_.to_i;y=[z=a=1];b=5.times{y[a]=_1;a=a*10%x};b+=5until c=y[z=z*a%x];p b-c'
 https://open.kattis.com/problems/abc
     ruby -ane'gets.bytes{puts$F.sort_by(&:hex)[_1-65]}'
 https://open.kattis.com/problems/veci
@@ -2146,8 +2148,6 @@ https://open.kattis.com/problems/beautifulprimes
     sed "1!s/.*/puts ([2,31,7,23]*&)[...&]*' '/"|ruby
 https://open.kattis.com/problems/helpaphd
     sed "s/^/puts /;1cNP=:skipped"|ruby
-https://open.kattis.com/problems/nastyhacks
-    sed "s/ .* /<=>&-/;1!s/.*/puts ['does not matter','do not '+x='advertise',x][&]/"|ruby
 https://open.kattis.com/problems/simplefactoring
     sed "y/ /,/;s/^/x,y,z=/;1!ax=y*y-4*x*z;puts x==(x.abs**0.5).to_i**2?:YES:'NO'"|ruby
 
@@ -2215,7 +2215,7 @@ https://open.kattis.com/problems/coins
 https://open.kattis.com/problems/guess2
     perl -E'$|=1;$x+=($1?5:-5)/2**$.while say("? ",10000.01*10**$x-.1),<>=~/o (l?)/'
 https://open.kattis.com/problems/floatbs1
-    perl -E'$|=$x=-($y=2047<<52);do{printf"%.17g\n",unpack d,pack Q,abs($z=$x+($y-$x>>1))|($z<0)<<63;$_=<>;/</?$x=$z:$y=$z}until/=/'
+    perl -E'$|=$x=-($y=2047<<52);do{printf"%.17g\n",unpack d,pack Q,abs($z=$x+($y-$x>>1))|($z<0)<<63;$_=<>;/</?$x:$y=$z}until/=/'
 https://open.kattis.com/problems/guess
     ruby -e'x,y=0,-999;(0..).find{p x-y/=2;gets>?i||x-=y;$_<?d}'
 https://open.kattis.com/problems/julmust
@@ -2225,4 +2225,4 @@ https://open.kattis.com/problems/duckydebugging
 https://open.kattis.com/problems/askmarilyn
     ruby -e'1000.times{putc 65+x=_1/7%3;p;y,z,a=gets.bytes;putc y^-~x*(49-a);p;gets}'
 https://open.kattis.com/problems/gullpeningastaflar
-    read a;echo \? `seq $a`;read b;echo ! $[b-a*a*++a/2]
+    read a;echo \? `seq $a`;read b;echo ! $[b%~a]
